@@ -50,7 +50,7 @@ When you specify a documentation comment it should be a multi-line comment, star
  * @api public
  */
 
-function foo (bar) {
+function Foo (bar) {
   this.bar = bar;
 }
 
@@ -61,7 +61,7 @@ function foo (bar) {
  * @api private
  */
 
-foo.prototype.baritzwa = function baz () {
+Foo.prototype.baritzwa = function baz () {
   return this.bar + 'mitzwa';
 };
 ```
@@ -365,6 +365,9 @@ When you write the function name make sure you slap spaces around them.
 
 var x = function x () {}
 ```
+### Constructors
+
+When you define a function as a constructor the function name should start with an UpperCase character.
 
 ### Function declarations
 
@@ -373,3 +376,72 @@ Use function declarations over function expressions as you don't have to worry a
 The only exception for this case is when you need to conditionally assign a function, that first create the variable and assign the function to that variable.
 
 See [nfe](http://kangax.github.com/nfe/)
+
+## jQuery
+
+jQuery allows you write long lines of spaghetti code because of it's chained nature. If you want to pursue this type of code style you should correctly break up long lines on where the DOM flow ends or is grouped by functionality.
+
+If you are assigning event listeners using jQuery consider writing functions declarations and supply the event listeners with a reference to the correct function declaration.
+
+
+```js
+// assume that moo, click and highlight are pre-declared
+// functions
+
+// single line
+$('body').addClass('pew pew')
+
+// grouping
+$('body')
+  .addClass('pewpew')
+	.removeClass('pew-pong');
+
+// follow the internal DOM structure of jQuery
+$('body')
+  .find('.cows')
+    .addClass('moo')
+    .on('click', moo)
+  .end()
+  .find('.milk')
+    .addClass('white')
+    .find(':empty')
+       .remove();
+
+$('input[data="wtf"]').addClass('red')
+  .on('click', click)
+  .on('mousemove', highlight);
+```
+
+## Exception handling
+
+Try to avoid throwing your own Error instances as the current JIT compilers are not optimized for such cases and will bail out with optimizations.
+
+It also assumes that all your JavaScript is executed in synchronous while we are shifting to an asynchronous environment.
+
+Instead of throwing and error return an Error instance. If you have an error in an asynchronous call adopt an _error first_ callback pattern where your callback function always receives the first argument as an error.
+
+When working with an error first callback pattern it's important to return early so you don't nest you code to deeply and there for avoiding callback tree's
+
+#### Example
+
+```js
+/**
+ * Async worker thingy.
+ *
+ * @param {Array} arr
+ * @param {Function} cb
+ * @api private
+ */
+
+function async (arr, cb) {
+  .. do work ..
+  setTimeout(function timeout () {
+    cb(new Error('Failed to process array'));
+  }, 10)
+}
+
+async([1, 2, 3, 4, 5], function done (err, data) {
+  // return early
+  if (err) return console.error('Failed bla bla', err);
+});
+```
