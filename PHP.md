@@ -1,13 +1,4 @@
-
-# Table of contents
-
-- [General code style]()
-- [Naming]()
-- [Functions and methods]()
-- [Documenting]()
-- [Exceptions for template files]()
-
-# General code style
+# General code style {#general}
 
 - ## Indenting
 
@@ -87,19 +78,19 @@ encouraged) in template files.
 
 # Naming
 
-All variables, functions, methods and properties have **camelCaps** names. Note that
+- All variables, functions, methods and properties have **camelCaps** names. Note that
 the first letter is lowercase. Class names are **CamelCaps** and start with a capital.
 
-Defines and class constants are **UNDERSCORED_UPPERCASE**.
+- Defines and class constants are **UNDERSCORED_UPPERCASE**.
 
-Private methods and properties start with an **_underscore**.
+- Private methods and properties start with an **_underscore**.
 
-When writing a "conversion" function, it uses the word "**To**", not the number
+- When writing a "conversion" function, it uses the word "**To**", not the number
 **2**.  That means arrayToAttributes is OK, array2Attributes is not.
 
-PHP-defined values like `null`, `true` and `false` are lowercased.
+- PHP-defined values like `null`, `true` and `false` are lowercased.
 
-File names mirror the class name (if it's a class file), including
+- File names mirror the class name (if it's a class file), including
 capitalisation. All other files are fully lowercase. All files end with a `.php`
 extention (and nothing else; no `file.class.inc.php` or similar sillyness).
 
@@ -188,11 +179,15 @@ follow grammar, and as such start with a capital and end in a period.
 Since template files are mostly HTML with some PHP sprinkled in, there are less
 rules for them.
 
+- Echo blocks (`<?= $hurfblurf ?>`) do NOT have a semi-colon.
+
 - In templates, the short form of the opening / closing tags is used. That means
   `<?` and `<?=` rather than `<?php` and `<?php echo`.
 
 - In templates, [alternative forms for control structures][alternative] are
-  highly encouraged.
+  used. They lose the braces, but they keep the spaces.
+
+- When making `link` / `script` tags for CSS and JS, use the defines `VERSIONED_JS` and `VERSIONED_CSS` to get a workable path to the file, and replace `dev`/`min` in filenames with `<?= ASSET_TYPE ?>`. This ensures easy testing (since you can't debug against minified files) while also keeping things minified for production hosts.
 
 [doxygen]: http://www.doxygen.org/
 [alternative]: http://php.net/manual/en/control-structures.alternative-syntax.php
