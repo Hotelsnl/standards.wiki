@@ -1,3 +1,5 @@
+JavaScript style and coding guidelines for Hotels.nl Front-End code:
+
 ## Table of contents
 
 - [Documenting](#documenting)
