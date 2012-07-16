@@ -19,6 +19,7 @@
  - [spaces](#spaces)
 
 ## Documenting
+<a name="documenting"></a>
 
 All the functions should be documented using the [JDoc syntax](http://code.google.com/p/jsdoc-toolkit/w/list). We currently don't use the full range of available tags. Those that we do use to comment our code are currently limited to:
 
@@ -66,6 +67,7 @@ Foo.prototype.baritzwa = function baz () {
 };
 ```
 ## basics
+<a name="basics"></a>
 
 The following base rules apply when working with JavaScript:
 
@@ -80,6 +82,7 @@ The following base rules apply when working with JavaScript:
 - Variables, objects, keys etc should be written in **camelCase**
 
 ## Linting
+<a name="linting"></a>
 
 All the JavaScript you write should be tested using a Linter, we currently use [jshint/jshint](jshint/jshint) for our checks to ensure that most of your JavaScript is up to par with our standards and that most common issues are caught before testing and deployment.
 
@@ -88,8 +91,10 @@ If you are using VIM (you really should) you can install the [scrooloose/syntast
 You should then install jshint globally on your system, this is done using Node.js's Package Manager `npm install jshint -g` and then update your `.vimrc` with: `let g:syntastic_javascript_checker = 'jshint'`.
 
 ## Variable definitions
+<a name="variable-definitions"></a>
 
 ### Variables
+<a name="variables"></a>
 
 Variables should always be specified using `var`, multiple variable declarations should use one single `var` keyword identifier and the rest of the variables should be using comma-first. The comma should start at the `r` character of the `var` keyword.
 
@@ -120,6 +125,7 @@ var foobar = 'foobar'
 When you fail to specify a `var`, the variable gets placed in the global context, potentially clobbering existing values. Also, if there's no declaration it's hard to tell which scope the variable lives in. In addition to this, there is also a performance implication when using global variables and there for it should be reduced to a minimum.
 
 ### Constants
+<a name="constants"></a>
 
 If you want to specify constants's in your code use the `@const` JSDoc comments to clarify this. The short version preferred over the longer `@constant` See [JSDOC/constant](http://code.google.com/p/jsdoc-toolkit/wiki/TagConstant) for the related documentation.
 
@@ -143,8 +149,10 @@ var LINEBREAK = '\n\r';
 There are some JavaScript engine's that support the `const` keyword to generate true JavaScript constants it should not be used as there performance implications. As JIT (Just In Time) compilers are not optimized for this usage because there isn't to much adoption for it.
 
 ## First
+<a name="first"></a>
 
 ### Variables, Array and Objects
+<a name="first-variables"></a>
 
 When specifying variables, arrays and objects comma first should be use for indenting. 2 spaces should be used for indenting.
 
@@ -155,6 +163,7 @@ The first item of an Array and Object should be started with 4 spaces so the nex
 JavaScript files are known to break in certain engines when a comma is missing or if an extra comma is used. By using the comma-first code style you can easily spot the missing or extra comma's.
 
 #### Example
+
 ```js
 [
     'hello'
@@ -170,6 +179,7 @@ JavaScript files are known to break in certain engines when a comma is missing o
 For an example of indenting with variables, see the [variables](#variables) section.
 
 ### Operator first
+<a name="first-operator"></a>
 
 Use operator first when writing a long if-statement that does not fit on one single line.
 
@@ -188,6 +198,7 @@ if (thisIsAReallyLongStatement === 10
 ```
 
 ### Ternary operator first
+<a name="first-ternary"></a>
 
 Use ternary operator first in ternary statement if a statement does not fit on one single line. The operator should be indented with 2 spaces.
 
@@ -230,8 +241,10 @@ Or
 ```
 
 ## Looping
+<a name="looping"></a>
 
 ### while()
+<a name="while"></a>
 
 A negative while loop is currently one if the fastest loops supported by different JavaScript engines. If the order of your loop doesn't matter then this is the preferred way to iterate over your items.
 
@@ -247,6 +260,7 @@ while (i--) { .. stuff .. }
 ```
 
 ### for()
+<a name="for"></a>
 
 If the loop direction doesn't allow you to use a while loop, make sure that you cache all the variables in your regular for loop to ensure that it runs in the most performant way.
 
@@ -259,10 +273,12 @@ for (var i = 0, length = items.lenght; i < length; i++) {
 ```
 
 ### forEach()
+<a name="foreach"></a>
 
 forEach loops should be avoided as they introduce a function at each iteration. It's not forbidden to use it, but be careful when working with it in performance critical code.
 
 ## whitespace
+<a name="whitespace"></a>
 
 ### line breaks
 When you are writing block scopes there should be a new line above and below the block. If there is a comment above the block, then the new line should be placed above the comment.
@@ -286,6 +302,7 @@ function test () {
 ```
 
 ### spaces
+<a name="spaces"></a>
 
 The parentheses of an if statement should be wrapped with on the outside with 1 single space. The inside of the parentheses should not hold and extra spaces.
 
@@ -300,6 +317,7 @@ if( pewpew )console.log('zing ping pauw pauw');
 ```
 
 ### Braces
+<a name="braces"></a>
 
 Braces should always be on the same line of the ending parentheses. The closing brace should always be placed on the next line.
 
@@ -335,8 +353,10 @@ return {} // returns an object
 ```
 
 ## Functions
+<a name="functions"></a>
 
-### Put your balls inside[#](http://www.youtube.com/watch?v=eGArABpLy0k#t=1m10s)
+### Put your balls inside [#](http://www.youtube.com/watch?v=eGArABpLy0k#t=1m10s)
+<a name="balls"></a>
 
 When writing immediate invoking functions put your function balls inside.
 
@@ -348,6 +368,7 @@ When writing immediate invoking functions put your function balls inside.
 }())
 ```
 ### Name your anonymous functions
+<a name="anonymous"></a>
 
 Always name your anonymous functions and expressions. If you do not name your functions it might show up as anonymous function your error's stack trace, making it really hard to debug and track down potential errors.
 
@@ -366,10 +387,12 @@ When you write the function name make sure you slap spaces around them.
 var x = function x () {}
 ```
 ### Constructors
+<a name="constructors"></a>
 
 When you define a function as a constructor the function name should start with an UpperCase character.
 
 ### Function declarations
+<a name="declarations"></a>
 
 Use function declarations over function expressions as you don't have to worry about naming your anonymous function and it greatly reduces the indentation level in your code.
 
@@ -378,6 +401,7 @@ The only exception for this case is when you need to conditionally assign a func
 See [nfe](http://kangax.github.com/nfe/)
 
 ## jQuery
+<a name="jquery"></a>
 
 jQuery allows you write long lines of spaghetti code because of it's chained nature. If you want to pursue this type of code style you should correctly break up long lines on where the DOM flow ends or is grouped by functionality.
 
@@ -413,6 +437,7 @@ $('input[data="wtf"]').addClass('red')
 ```
 
 ## Exception handling
+<a name="exceptionhandling"></a>
 
 Try to avoid throwing your own Error instances as the current JIT compilers are not optimized for such cases and will bail out with optimizations.
 
