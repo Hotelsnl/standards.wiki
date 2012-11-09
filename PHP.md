@@ -91,8 +91,7 @@ the first letter is lowercase. Class names are **CamelCaps** and start with a ca
 - PHP-defined values like `null`, `true` and `false` are lowercased.
 
 - File names mirror the class name (if it's a class file), including
-capitalisation. All other files are fully lowercase. All files end with a `.php`
-extention (and nothing else; no `file.class.inc.php` or similar sillyness).
+capitalisation. All other files are fully lowercase, words are separated with underscores. All files end with a single extension like `.php` (and nothing else; no `file.class.inc.php` or similar sillyness).
 
 # Functions and methods
 
