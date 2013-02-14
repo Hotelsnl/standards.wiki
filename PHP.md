@@ -44,15 +44,14 @@
         && <that span multiple lines>
         && <and make your head hurt from the complicatedness>) return true;
     ```
-  - Fluent interfaces must be indented with two spaces.
+  - Fluent interfaces must be indented with two spaces:
 
-    ```php
+      ```php
       <?php
-      $select->from('sometable')
+        $select->from('sometable')
         ->where('someStatus = 1')
         ->order('someId');
-     ```
-
+      ```
 - Comma-last, semicolons do not dangle on a line of their own. Concatinations
   get their concatinating period at the *start* of the next line, though.
 
