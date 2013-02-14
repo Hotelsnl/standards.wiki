@@ -31,20 +31,27 @@
   - One-liners are allowed for control structures, but only if they actually fit
     on one line:
 
-    ```php
-    <?php
-    // This is OK:
-    if ($shortAndSweet) nice();
-    
-    // Also OK:
-    foreach ($array as &$value) $value += 10;
+      ```php
+      <?php
+      // This is OK:
+      if ($shortAndSweet) nice();
+      
+      // Also OK:
+      foreach ($array as &$value) $value += 10;
 
-    // Not OK:
-    if (<really long and complicated list of conditions>
-        && <that span multiple lines>
-        && <and make your head hurt from the complicatedness>) return true;
-    ```
+      // Not OK:
+      if (<really long and complicated list of conditions>
+          && <that span multiple lines>
+          && <and make your head hurt from the complicatedness>) return true;
+      ```
+  - Fluent interfaces must be indented with two spaces:
 
+      ```php
+      <?php
+        $select->from('sometable')
+          ->where('someStatus = 1')
+          ->order('someId');
+      ```
 - Comma-last, semicolons do not dangle on a line of their own. Concatinations
   get their concatinating period at the *start* of the next line, though.
 
