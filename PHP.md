@@ -150,6 +150,10 @@ Naming
 Miscellaneous
 -------------
 
+- **SUGGESTED** Contrary to [PSR-2][], we *do* use a hard line length limit
+  of 100 characters. This is the maximum at which Github is able to show it
+  in its full glory.
+
 - Comma-last, semicolons do not dangle on a line of their own. Concatinations
   get their concatinating period at the *start* of the next line, though.
 
