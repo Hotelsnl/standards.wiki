@@ -135,15 +135,11 @@ Indenting
 Naming
 ------
 
-- When writing a "conversion" function, it uses the word "**To**", not the
-  number **2**.  That means arrayToAttributes is OK, array2Attributes is not.
+- Remember we have a `helpers.php` in frags/common/, as well as a Html.php in hotelmodules.
+  Maybe that function you're about to write already exists.
 
-- Use sensible names for variables, and where possible, follow other code.
-  Things like `$db` for a database handle and `$data` for passing a blob of
-  data around are pretty standard around here. Following those makes code
-  easier to grok and refactor.
-
-  @todo: come up with a decent list of standard things.
+- When writing a "conversion" function, it MUST use the word "To", not the
+  number 2.  That means `arrayToAttributes` is OK, `array2Attributes` is not.
 
 - Internal (private) data arrays SHOULD be named `$data`.
 
@@ -151,7 +147,14 @@ Naming
 
 - If you construct a return value over the course of a method or function, that variable SHOULD be named `$return`.
 
-- Remember we have a `helpers.php` in frags/common/, as well as a Html.php in hotelmodules.
+- A read-only `Database` handle MUST be named `$db`; a read-write handle MUST be named `$dbrw`.
+
+- For things not listed here: use sensible names for variables, and where possible, follow other code.
+  Things like `$db` for a database handle and `$data` for passing a blob of
+  data around are pretty standard around here. Following those makes code
+  easier to grok and refactor.
+
+  @todo: come up with a decent list of standard things.
 
 Miscellaneous
 -------------
