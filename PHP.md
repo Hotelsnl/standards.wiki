@@ -7,22 +7,6 @@
  
 All hail to our glorious code standards!
 
-**Table of contents**
-
-* [General code style](#general-code-style)
-
-* [Additions to the PSRs](#additions-to-the-psrs-listed-above)
-
-  * [Indenting](#indenting)
-  * [Naming](#naming)
-  * [Miscellaneous](#miscellaneous)
-
-* [Coding patterns](#coding-patterns)
-
-* [Documenting](#documenting)
-
-* [Template files](#template-files)
-
 General code style
 ==================
 
