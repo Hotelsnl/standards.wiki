@@ -145,6 +145,12 @@ Naming
 
   @todo: come up with a decent list of standard things.
 
+- Internal (private) data arrays SHOULD be named `$data`.
+
+- A setter's first argument MUST be named `$value`.
+
+- If you construct a return value over the course of a method or function, that variable SHOULD be named `$return`.
+
 - Remember we have a `helpers.php` in frags/common/, as well as a Html.php in hotelmodules.
 
 Miscellaneous
@@ -194,7 +200,6 @@ Coding patterns
   * Setters *do* get a 'set' in front of them, and use the column name as wel, so `setColumnName($value)` sets `column_name`.
   * Avoid magic methods (`__get()` and `__set()`). They are an easy shortcut at first, but lead to messy and hard to read code later on as your class grows.
   * **SUGGESTED** getters and setters come in pairs, that is, you don't *have* to have both of them, but when you do, you keep the two methods next to eachother.
-  * **SUGGESTED** internal data is ALWAYS named $data, setter's argument is ALWAYS named $value
 
   So:
 
