@@ -159,9 +159,8 @@ Naming
 Miscellaneous
 -------------
 
-- **SUGGESTED** Contrary to [PSR-2][], we *do* use a hard line length limit
-  of 100 characters. This is the maximum at which Github is able to show it
-  in its full glory.
+- Contrary to [PSR-2][], we *do* use a hard line length limit of 100 characters.
+  This is the maximum at which Github is able to show a line in its full glory.
 
 - Comma-last, semicolons do not dangle on a line of their own. Concatinations
   get their concatinating period at the *start* of the next line, though.
@@ -202,7 +201,7 @@ Coding patterns
   * Getters are named after the data they fetch, so `columnName()` fetches `column_name`. Note the lack of 'get' in the name.
   * Setters *do* get a 'set' in front of them, and use the column name as wel, so `setColumnName($value)` sets `column_name`.
   * Avoid magic methods (`__get()` and `__set()`). They are an easy shortcut at first, but lead to messy and hard to read code later on as your class grows.
-  * **SUGGESTED** getters and setters come in pairs, that is, you don't *have* to have both of them, but when you do, you keep the two methods next to eachother.
+  * Getters and setters come in pairs, that is, you don't *have* to have both of them, but when you do, you keep the two methods next to eachother.
 
   So:
 
