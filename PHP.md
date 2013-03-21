@@ -7,6 +7,22 @@
  
 All hail to our glorious code standards!
 
+**Table of contents**
+
+* [General code style](#general-code-style)
+
+* [Additions to the PSRs](#additions-to-the-psrs-listed-above)
+
+  * [Indenting](#indenting)
+  * [Naming](#naming)
+  * [Miscellaneous](#miscellaneous)
+
+* [Coding patterns](#coding-patterns)
+
+* [Documenting](#documenting)
+
+* [Template files](#template-files)
+
 General code style
 ==================
 
@@ -132,6 +148,21 @@ Indenting
         ->getLanguages();
     ```
 
+Naming
+------
+
+- When writing a "conversion" function, it uses the word "**To**", not the
+  number **2**.  That means arrayToAttributes is OK, array2Attributes is not.
+
+- Use sensible names for variables, and where possible, follow other code.
+  Things like `$db` for a database handle and `$data` for passing a blob of
+  data around are pretty standard around here. Following those makes code
+  easier to grok and refactor.
+
+  @todo: come up with a decent list of standard things.
+
+- Remember we have a `helpers.php` in frags/common/, as well as a Html.php in hotelmodules.
+
 Miscellaneous
 -------------
 
@@ -160,21 +191,6 @@ Miscellaneous
 
 - You can use `printf` and friends for formatting numbers, but it's too much of
   a performance hog to use it for concatting strings together.
-
-Naming
-------
-
-- When writing a "conversion" function, it uses the word "**To**", not the
-  number **2**.  That means arrayToAttributes is OK, array2Attributes is not.
-
-- Use sensible names for variables, and where possible, follow other code.
-  Things like `$db` for a database handle and `$data` for passing a blob of
-  data around are pretty standard around here. Following those makes code
-  easier to grok and refactor.
-
-  @todo: come up with a decent list of standard things.
-
-- Remember we have a `helpers.php` in frags/common/, as well as a Html.php in hotelmodules.
 
 Coding patterns
 ===============
