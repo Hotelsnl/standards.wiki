@@ -141,10 +141,10 @@ Indenting
     // rather silly. No really, we tried.
     // Notice the indenting.
     $db->insert(
-        'table',
-        $data
-    )
-    ->chaining('like a boss');
+            'table',
+            $data
+        )
+        ->chaining('like a boss');
     ```
 
 Naming
