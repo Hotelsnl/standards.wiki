@@ -118,18 +118,33 @@ Indenting
   ```
 
 - Fluent method calls are split up with one method call per line. The first
-  line is *either* a variable containing an object, *or* a `getInstance()`
-  call.
+  method call SHOULD be on the next line, unless it's a `getInstance()`, or
+  the preceding variable name is really short.
 
     ```php
     <?php
+    // Edge case; $select is not that long, so you'd get away with putting
+    // from() on the same line.
     $select
-        ->from('sometable')
+        ->from(
+            'sometable',
+            array()
+        )
         ->where('someStatus = 1')
         ->order('someId');
 
+    // First line is getInstance().
     Language::getInstance()
         ->getLanguages();
+
+    // $db is so short that putting 'insert' on the next line would look
+    // rather silly. No really, we tried.
+    // Notice the indenting.
+    $db->insert(
+        'table',
+        $data
+    )
+    ->chaining('like a boss');
     ```
 
 Naming
