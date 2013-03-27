@@ -146,6 +146,23 @@ Indenting
         )
         ->chaining('like a boss');
     ```
+- If a string doesn't fit on one line, the concatenation operator must be on the next line followed by the next string part, and they get one extra level of indent:
+
+  ```php
+  <?php
+  $longstring = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis a placerat risus.'
+      . 'Nam in imperdiet augue. Duis malesuada fringilla lacus vel varius. Praesent'
+      . 'quam nulla, commodo vitae feugiat posuere, porttitor dictum sapien.';
+
+  $arrayHavingLongString = array(
+      'title' => 'This is a title',
+      'description' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis a placerat risus.'
+          . 'Nam in imperdiet augue. Duis malesuada fringilla lacus vel varius.',
+      'otherStuff' => true
+  );
+  ```
+
+
 
 Naming
 ------
