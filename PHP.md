@@ -179,6 +179,8 @@ Naming
 
 - If you construct a return value over the course of a method or function, that variable SHOULD be named `$return`.
 
+- File extensions SHOULD contain the output format of the script, followed by the script extension, except for controllers / scripts that serve a page to the browser. E.g.: `sitemap.xml.php`
+
 - A read-only `Database` handle MUST be named `$db`; a read-write handle MUST be named `$dbrw`.
 
 - For things not listed here: use sensible names for variables, and where possible, follow other code.
