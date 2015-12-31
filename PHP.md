@@ -298,9 +298,9 @@ expected:
     * Optionally, a longer description that can span multiple lines and gives
     * more in-depth info of what the function is trying to achieve.
     *
-    * @param <type>[|<type2>] $<argument> <description>.
+    * @param <type>[|<alternative_type>] $<argument> <description>.
     * @param ...
-    * @return <type>[|<type2>] <short description of function returns, "void" if none>
+    * @return <type>[|<alternative_type>] <short description of function returns, "void" if none>
     * @throws <any Exceptions that this function might throw>
     */
   ```
