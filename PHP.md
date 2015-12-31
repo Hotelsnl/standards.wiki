@@ -279,7 +279,6 @@ expected:
     *
     * @package Package name, like Hotelmodules, Homerus, Secure...
     * @subpackage Submodule. Class name for modules, process for others
-    * @copyright 2012 Hotels.nl
     */
   ```
 
@@ -299,9 +298,9 @@ expected:
     * Optionally, a longer description that can span multiple lines and gives
     * more in-depth info of what the function is trying to achieve.
     *
-    * @param <type> $<argument> <description>.
+    * @param <type>[|<type2>] $<argument> <description>.
     * @param ...
-    * @return <short description of function returns, "void" if none>
+    * @return <type>[|<type2>] <short description of function returns, "void" if none>
     * @throws <any Exceptions that this function might throw>
     */
   ```
