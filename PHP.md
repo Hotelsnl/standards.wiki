@@ -15,7 +15,7 @@ All PHP code adheres to the relevant [PHP Framework Interop Group](http://www.ph
 * **[PSR-0][] Deals with namespacing, class names and the Autoloader**
 
   - A fully-qualified namespace and class must have the following structure
-    `\<Vendor Name>\(<Namespace>\)*<Class Name>`
+    `<Vendor Name>\(<Namespace>\)*<Class Name>`
   - Each namespace must have a top-level namespace ("Vendor Name").
   - Each namespace can have as many sub-namespaces as it wishes.
   - Each namespace separator is converted to a `DIRECTORY_SEPARATOR` when
@@ -105,7 +105,7 @@ Indenting
 
 - `if ... ` blocks that span multiple lines will have one *extra* line of
   indent. They also have their logical operators at the start of the line.
-  If an `if` spans multiple lines, the closing paren and following code block
+  If an `if` spans multiple lines, the closing parent and following code block
   are on a new line, and braces around code blocks are *always* used:
 
   ```php
@@ -150,7 +150,7 @@ Indenting
 
   ```php
   <?php
-  $longstring = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis a placerat risus.'
+  $longString = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis a placerat risus.'
       . 'Nam in imperdiet augue. Duis malesuada fringilla lacus vel varius. Praesent'
       . 'quam nulla, commodo vitae feugiat posuere, porttitor dictum sapien.';
 
@@ -177,7 +177,7 @@ Naming
 
 - A setter's first argument MUST be named `$value`.
 
-- If you construct a return value over the course of a method or function, that variable SHOULD be named `$return`.
+- If you construct a return value over the course of a method or function, that variable SHOULD be named `$return` or `$rv`.
 
 - File extensions SHOULD contain the output format of the script, followed by the script extension, except for controllers / scripts that serve a page to the browser. E.g.: `sitemap.xml.php`
 
