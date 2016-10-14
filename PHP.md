@@ -340,10 +340,10 @@ expected:
   ```php
   <?php
   /**
-   * Short description of what this property is for.
-   *
-   * @var <type> $<property name>
-   */
+    * Short description of what this property is for.
+    *
+    * @var <type> $<property name>
+    */
   ```
  
 - There is *no* whitespace between the docblock and the code it precedes. All
