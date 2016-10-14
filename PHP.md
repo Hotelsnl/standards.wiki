@@ -268,23 +268,49 @@ Apart from short in-function comments, all documentation should adhere to the
 [Doxygen][] syntax. We don't use all the different commands, but these are
 expected:
 
-- **At the start of a (non-template) file:**
+- **At the start of a PHP non-class file:**
 
-  A docblock containing:
+  A file documentation block containing:
 
   ```php
   <?php
   /**
-    * Short description of what this file's purpose is.
+    * This mandatory line contains the summary of file's purpose.
+    *
+    * Optionally more information about the purpose of the file which
+    * is allowed to use multiple lines.
+    *
+    * Or even paragraphs when preferred.
     *
     * @package Package name, like Hotelmodules, Homerus, Secure...
     * @subpackage Submodule. Class name for modules, process for others
     */
   ```
 
-- **Before a class definition:**
+- **A file representing a class which is loaded by the autoloader:**
 
-  A block containing a short (one-line) description, and optionally a longer block giving more in-depth info.
+  ```php
+  <?php
+  
+  namespace Vendor\Foo;
+  
+  use Vendor\Submodule\Class;
+  use Vendor\Submodule\ExtraClass;
+  
+  /**
+    * A summary of the class/interface described in one line.
+    *
+    * Optionally more explanation of the class/interface using more
+    * lines.
+    *
+    * Extra paragraphs are allowed. There is no need to document @package
+    * or @subpackage since this can be distinguished by the supplied namespace.
+    */
+  class Bar
+  {
+      ..
+  }
+  ```
 
 - **Before a function/method definition:**
 
@@ -314,10 +340,10 @@ expected:
   ```php
   <?php
   /**
-    * Short description of what this property is for.
-    *
-    * @var <type> $<property name>
-    */
+   * Short description of what this property is for.
+   *
+   * @var <type> $<property name>
+   */
   ```
  
 - There is *no* whitespace between the docblock and the code it precedes. All
