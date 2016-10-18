@@ -73,11 +73,25 @@ All PHP code adheres to the relevant [PHP Framework Interop Group](http://www.ph
 
   **Note:** We've decided on ordering the `use` lines as such:
 
-  * First, all the internal classes, like `\Exception`
-  * After that, the third-party vendor stuff, like `\Zend_Db_Expr`
+  * First, all the internal classes, like `Exception`
+  * After that, the third-party vendor stuff, like `Zend_Db_Expr`
   * Finally, our own stuff.
 
   Within those groups, everything is ordered alphabetically.
+
+  For example:
+  ```php
+  use Exception;
+  use Pdo;
+  use Zend_Db_Expr;
+  use Zend_Db_Statement;
+  use HotelsNL\ControllerAbstract;
+  use HotelsNL\Http\Url;
+  ```
+
+  Though PHP allows you to use core classes and interfaces, we
+  prefer *not* to add these to the `use` list but to call them
+  in the code like `new \Exception()`
 
 * **[PSR-3][]: Logger Interface**
 
