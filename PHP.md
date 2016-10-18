@@ -89,9 +89,9 @@ All PHP code adheres to the relevant [PHP Framework Interop Group](http://www.ph
   use HotelsNL\Http\Url;
   ```
 
-  Though PHP allows you to use core classes and interfaces, we
-  prefer *not* to add these to the `use` list but to call them
-  in the code like `new \Exception()`
+  Though PHP allows you to import/alias core classes and interfaces, we prefer 
+  *not* to add these to the `use` list but to call them in the code like 
+  `new \Exception()`.
 
 * **[PSR-3][]: Logger Interface**
 
